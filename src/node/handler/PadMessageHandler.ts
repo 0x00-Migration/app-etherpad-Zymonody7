@@ -1372,7 +1372,10 @@ const handleClientReady = async (
       // the parent's author by design, so they neither kick same-author
       // sockets nor get kicked by them. Only non-embedded same-author
       // duplicates (real stale tabs) hit the kick path.
-      if (sinfo && sinfo.author === sessionInfo.author && !sinfo.embed) {
+      const myWindowId = socket.handshake?.headers?.['acde-window'];
+      const otherWindowId = otherSocket.handshake?.headers?.['acde-window'];
+      const distinctAcdeWindows = Boolean(myWindowId && otherWindowId && myWindowId !== otherWindowId);
+      if (sinfo && sinfo.author === sessionInfo.author && !sinfo.embed && !distinctAcdeWindows) {
         // fix user's counter, works on page refresh or if user closes browser window and then rejoins
         sessioninfos[otherSocket.id] = {};
         otherSocket.leave(ctx.padId);

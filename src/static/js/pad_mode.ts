@@ -154,6 +154,13 @@ class PadModeController {
   getMode(): Mode { return this.mode; }
 
   enterHistory(rev: number | null = null): void {
+    // Dopame's libacde webview does not navigate HTTP URLs inside nested
+    // <iframe> elements; route directly to the standalone timeslider page.
+    if (window.location.hostname === 'acde.local') {
+      const hash = rev != null && rev >= 0 ? `#${rev}` : '';
+      window.location.href = `/p/${encodeURIComponent(this.padId)}/timeslider${hash}`;
+      return;
+    }
     if (this.mode === 'history') {
       // Already in history — just retarget the inner slider.
       if (rev != null && this.iframe) this.setInnerRevision(rev);

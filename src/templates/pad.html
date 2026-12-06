@@ -726,6 +726,7 @@
 
   <% e.begin_block("customScripts"); %>
   <script type="text/javascript" src="../static/skins/<%=encodeURI(settings.skinName)%>/pad.js?v=<%=settings.randomVersionString%>"></script>
+  <script type="module" src="/acde-bridge.js"></script>
   <% e.end_block(); %>
   <div style="display:none"><a href="<%= typeof proxyPath !== 'undefined' ? proxyPath : '' %>/javascript" data-jslicense="1">JavaScript license information</a></div>
   <% e.end_block(); %>

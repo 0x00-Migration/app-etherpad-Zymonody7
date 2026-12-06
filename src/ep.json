@@ -77,6 +77,12 @@
       }
     },
     {
+      "name": "acdeApi",
+      "hooks": {
+        "expressCreateServer": "ep_etherpad-lite/node/hooks/express/acdeApi"
+      }
+    },
+    {
       "name": "errorhandling",
       "hooks": {
         "expressCreateServer": "ep_etherpad-lite/node/hooks/express/errorhandling"

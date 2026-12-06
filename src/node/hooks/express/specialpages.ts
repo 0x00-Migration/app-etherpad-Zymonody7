@@ -188,12 +188,8 @@ exports.expressCreateServer = async (_hookName: string, args: ArgsExpressType, c
   });
 
   // serve timeslider.html under /p/$padname/timeslider
-  args.app.get('/p/:pad/timeslider', (req: any, res: any, next: Function) => {
-    if (req.query.embed !== '1') {
-      const proxyPath = sanitizeProxyPath(req);
-      varyOnProxyPath(res);
-      return res.redirect(302, `${proxyPath}/p/${encodeURIComponent(req.params.pad)}`);
-    }
+  args.app.get('/p/:pad/timeslider', (req: any, res: any, _next: Function) => {
+    const isEmbed = req.query.embed === '1';
     ensureAuthorTokenCookie(req, res, settings);
     hooks.callAll('padInitToolbar', {
       toolbar,
@@ -208,7 +204,7 @@ exports.expressCreateServer = async (_hookName: string, args: ArgsExpressType, c
     res.send(eejs.require('ep_etherpad-lite/templates/timeslider.html', {
       req,
       toolbar,
-      embed: true,
+      embed: isEmbed,
       entrypoint: '../../' + fileNameTimeSlider,
       settings: settings.getPublicSettings(),
       socialMetaHtml,

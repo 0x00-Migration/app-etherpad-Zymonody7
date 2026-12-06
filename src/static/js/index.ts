@@ -21,6 +21,7 @@
 
 
 import {showNoticeModal} from './acde_dialogs';
+import {initHomeDirectory} from './acde_features';
 const randomPadName = () => {
   // the number of distinct chars (64) is chosen to ensure that the selection will be uniform when
   // using the PRNG below
@@ -59,6 +60,7 @@ $(() => {
   // start the custom js
   // @ts-ignore
   if (typeof window.customStart === 'function') window.customStart();
+  initHomeDirectory();
 });
 
 // @license-end

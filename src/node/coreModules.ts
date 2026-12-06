@@ -13,6 +13,7 @@ const CORE_SPECS: Record<string, any> = {
   'ep_etherpad-lite/node/hooks/express/pwa': require('./hooks/express/pwa'),
   'ep_etherpad-lite/node/hooks/express/apicalls': require('./hooks/express/apicalls'),
   'ep_etherpad-lite/node/hooks/express/importexport': require('./hooks/express/importexport'),
+  'ep_etherpad-lite/node/hooks/express/acdeApi': require('./hooks/express/acdeApi'),
   'ep_etherpad-lite/node/hooks/express/errorhandling': require('./hooks/express/errorhandling'),
   'ep_etherpad-lite/node/hooks/express/socketio': require('./hooks/express/socketio'),
   'ep_etherpad-lite/node/handler/PadMessageHandler': require('./handler/PadMessageHandler'),
