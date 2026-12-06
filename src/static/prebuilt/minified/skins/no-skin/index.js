@@ -1,0 +1,1 @@
+"use strict";window.customStart=()=>{const e=document.querySelector('[data-l10n-id="index.placeholderPadEnter"]');new MutationObserver(()=>{document.querySelector("#go2Name input").setAttribute("placeholder",e.textContent)}).observe(e,{childList:!0,subtree:!0,characterData:!0})};
